@@ -1,0 +1,60 @@
+id: mini-model
+label: "Specialized mini-model pipeline"
+fixes: [quality-drift]
+signals:
+  - same task every time
+  - thousands of examples
+  - fine-tune
+  - narrow
+  - repetitive
+workflow:
+  nodes: [request, collect_dataset, train_scaffold, eval_gate, integrate, final]
+  edges:
+    - [request, collect_dataset]
+    - [collect_dataset, train_scaffold]
+    - [train_scaffold, eval_gate]
+    - [eval_gate, integrate]
+    - [integrate, final]
+  mermaid: |
+    flowchart TD
+        A[User request] --> B[Collect / format dataset]
+        B --> C[Scaffold fine-tune train job]
+        C --> D{Eval gate}
+        D --> E[Integrate specialized model]
+        E --> F[Final narrow-task path]
+prompt_skeleton: |
+  You are implementing an Archon architecture decision: mini-model pipeline.
+  Do NOT train a model in this session. Scaffold a fine-tune pipeline:
+  dataset layout → train script stub → eval gate → integration hook that
+  routes the narrow repetitive task to the specialized model once trained.
+  Keep the generalist path as fallback until eval passes.
+default_acceptance:
+  - id: AC-1
+    description: Dataset directory and schema scaffold exist
+    check:
+      type: pytest
+      target: tests/archon/test_contract.py::test_dataset_scaffold
+  - id: AC-2
+    description: Train/eval scripts are stubbed with clear entry points
+    check:
+      type: pytest
+      target: tests/archon/test_contract.py::test_train_eval_stubs
+  - id: AC-3
+    description: Integration hook routes the narrow task when model present
+    check:
+      type: pytest
+      target: tests/archon/test_contract.py::test_integration_hook
+  - id: AC-4
+    description: Existing suite still green
+    check:
+      type: existing_suite
+      target: tests/
+  - id: AC-5
+    description: No changes outside allowed_files
+    check:
+      type: scope_diff
+default_stop:
+  maximum_iterations: 2
+  on_exhaustion: escalate
+tradeoffs: "most invasive; only when task is narrow/repetitive and example data exists"
+anti_patterns: "not for one-off instruction fixes, evidence loops, or tool routing — scaffold only, do not train during the hackathon"

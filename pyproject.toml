@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "archon"
+version = "0.1.0"
+description = "Prompt engineer Codex consults — diagnose, recommend, contract, verify"
+readme = "MASTERPROMPTE.md"
+requires-python = ">=3.12"
+dependencies = [
+    "pyyaml",
+    "jsonschema",
+    "pytest",
+]
+
+[project.scripts]
+archon = "archon.cli:main"
+archon-mcp = "archon.mcp_server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+archon = ["architectures/*.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

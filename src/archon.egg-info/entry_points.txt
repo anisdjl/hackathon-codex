@@ -1,0 +1,3 @@
+[console_scripts]
+archon = archon.cli:main
+archon-mcp = archon.mcp_server:main

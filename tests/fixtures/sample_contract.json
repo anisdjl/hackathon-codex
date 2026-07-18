@@ -1,0 +1,163 @@
+{
+  "contract_id": "arc-2026-0001",
+  "generated_by": "archon 0.1.0",
+  "problem": {
+    "user_statement": "makes up unsupported claims",
+    "failure_modes": [
+      {
+        "id": "unsupported-claims",
+        "confidence": 0.9
+      }
+    ]
+  },
+  "architecture": {
+    "pattern": "loop",
+    "selection_trace": [
+      "R-10: `unsupported-claims` confidence 0.9 adds to `loop` (fixes).",
+      "R-91: winner `loop` score=0.90 (tie-break order prompt < loop < graph < goal < mini-model)."
+    ],
+    "rejected_alternatives": [
+      {
+        "pattern": "prompt",
+        "reason": "score=0.00; not for unsupported claims needing evidence loops, tool misrouting, or multi-step goal loss"
+      },
+      {
+        "pattern": "goal",
+        "reason": "score=0.00; not for single-turn format fixes (prompt) or tool dispatch errors (graph)"
+      },
+      {
+        "pattern": "graph",
+        "reason": "score=0.00; not for citation hallucination (loop) or pure instruction/format defects (prompt)"
+      },
+      {
+        "pattern": "mini-model",
+        "reason": "score=0.00; not for one-off instruction fixes, evidence loops, or tool routing — scaffold only, do not train during the hackathon"
+      }
+    ]
+  },
+  "scope": {
+    "allowed_files": [
+      "src/research_agent.py",
+      "src/research_agent_fixed.py",
+      "tests/test_research_agent.py",
+      "tests/archon/**"
+    ],
+    "notes": "Modify only allowed_files; out-of-scope diffs fail verification."
+  },
+  "workflow": {
+    "nodes": [
+      "request",
+      "retrieve",
+      "draft",
+      "extract_claims",
+      "verify_claims",
+      "coverage_gate",
+      "targeted_retrieval",
+      "strip_and_flag",
+      "final"
+    ],
+    "edges": [
+      [
+        "request",
+        "retrieve"
+      ],
+      [
+        "retrieve",
+        "draft"
+      ],
+      [
+        "draft",
+        "extract_claims"
+      ],
+      [
+        "extract_claims",
+        "verify_claims"
+      ],
+      [
+        "verify_claims",
+        "coverage_gate"
+      ],
+      [
+        "coverage_gate",
+        "targeted_retrieval"
+      ],
+      [
+        "targeted_retrieval",
+        "draft"
+      ],
+      [
+        "coverage_gate",
+        "strip_and_flag"
+      ],
+      [
+        "coverage_gate",
+        "final"
+      ]
+    ],
+    "mermaid": "flowchart TD\n    A[User request] --> B[Retrieve candidate evidence]\n    B --> C[Generate draft answer]\n    C --> D[Extract factual claims]\n    D --> E[Verify each claim against evidence]\n    E --> F{Coverage >= 0.95?}\n    F -- \"no, iter < 3\" --> G[Targeted retrieval for uncovered claims]\n    G --> C\n    F -- \"no, iter == 3\" --> H[Strip unsupported claims, flag in output]\n    F -- yes --> I[Final sourced answer]\n"
+  },
+  "acceptance": [
+    {
+      "id": "AC-1",
+      "description": "Every material claim maps to at least one evidence id",
+      "check": {
+        "type": "pytest",
+        "target": "tests/archon/test_contract.py::test_all_claims_have_evidence"
+      }
+    },
+    {
+      "id": "AC-2",
+      "description": "Known-unsupported claim triggers targeted retrieval or removal",
+      "check": {
+        "type": "pytest",
+        "target": "tests/archon/test_contract.py::test_unsupported_claim_handled"
+      }
+    },
+    {
+      "id": "AC-3",
+      "description": "Loop terminates — coverage exit and hard cap both reachable",
+      "check": {
+        "type": "pytest",
+        "target": "tests/archon/test_contract.py::test_loop_termination"
+      }
+    },
+    {
+      "id": "AC-4",
+      "description": "Exhaustion path strips and flags unsupported claims",
+      "check": {
+        "type": "pytest",
+        "target": "tests/archon/test_contract.py::test_exhaustion_strips_claims"
+      }
+    },
+    {
+      "id": "AC-5",
+      "description": "Behavior outside the research workflow unchanged",
+      "check": {
+        "type": "existing_suite",
+        "target": "tests/"
+      }
+    },
+    {
+      "id": "AC-6",
+      "description": "No changes outside allowed_files",
+      "check": {
+        "type": "scope_diff"
+      }
+    }
+  ],
+  "stop": {
+    "maximum_iterations": 3,
+    "minimum_evidence_coverage": 0.95,
+    "on_exhaustion": "strip_and_flag"
+  },
+  "report_shape": {
+    "required_fields": [
+      "contract_id",
+      "changed_files",
+      "verify_verdict",
+      "measured_coverage",
+      "iterations_used_in_tests",
+      "residual_risks"
+    ]
+  }
+}
