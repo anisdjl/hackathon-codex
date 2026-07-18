@@ -1,0 +1,55 @@
+id: graph
+label: "Workflow graph / router"
+fixes: [tool-misrouting, monolith-overload]
+signals:
+  - wrong tool
+  - wrong API
+  - mega-prompt
+  - distinct request types
+workflow:
+  nodes: [request, classify, dispatch, handler, merge, final]
+  edges:
+    - [request, classify]
+    - [classify, dispatch]
+    - [dispatch, handler]
+    - [handler, merge]
+    - [merge, final]
+  mermaid: |
+    flowchart TD
+        A[User request] --> B[Classify request type]
+        B --> C[Dispatch to handler]
+        C --> D[Specialized handler]
+        D --> E[Merge results]
+        E --> F[Final answer]
+prompt_skeleton: |
+  You are implementing an Archon architecture decision: workflow graph/router.
+  Split the monolith mega-prompt into classify → dispatch → specialized handlers
+  → merge. Route each request type to the correct tool/API. Do not keep a single
+  catch-all prompt that ignores the right tool.
+default_acceptance:
+  - id: AC-1
+    description: Classifier routes each fixture request to the expected handler
+    check:
+      type: pytest
+      target: tests/archon/test_contract.py::test_classifier_routes
+  - id: AC-2
+    description: Wrong-API path is no longer selected for known fixtures
+    check:
+      type: pytest
+      target: tests/archon/test_contract.py::test_correct_api_selected
+  - id: AC-3
+    description: Existing suite still green
+    check:
+      type: existing_suite
+      target: tests/
+  - id: AC-4
+    description: No changes outside allowed_files
+    check:
+      type: scope_diff
+default_stop:
+  maximum_iterations: 2
+  # Graph demos assert routing, not claim/evidence coverage (loop owns that).
+  minimum_evidence_coverage: 0.0
+  on_exhaustion: fail_closed
+tradeoffs: "more files/handlers; clearer routing than one mega-prompt"
+anti_patterns: "not for citation hallucination (loop) or pure instruction/format defects (prompt)"

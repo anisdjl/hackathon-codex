@@ -1,0 +1,4 @@
+interface:
+  display_name: "Archon Agent Architecture"
+  short_description: "Run Archon agent architecture loop"
+  default_prompt: "Use $archon-agent-architecture to diagnose and verify this agent architecture change."

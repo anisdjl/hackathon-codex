@@ -1,0 +1,15 @@
+# Reference fix for the offline research agent
+#
+# Preferred path (no patch apply needed):
+#   ./scripts/apply_reference_fix.sh
+#
+# That copies src/research_agent_fixed.py over src/research_agent.py
+# (broken original saved as research_agent.py.broken.bak).
+#
+# What the fix changes:
+# - Removes invented/hallucinated claims (_INVENTED_CLAIMS).
+# - Emits only corpus-backed claims with non-empty evidence_ids.
+# - Target evidence coverage ≥ 0.95 for Archon verify.
+#
+# Revert:
+#   ./scripts/apply_reference_fix.sh --revert

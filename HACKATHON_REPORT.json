@@ -1,0 +1,77 @@
+{
+  "phases_completed": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "cut_items": [],
+  "decision_demo": {
+    "inputs": [
+      "makes up citations",
+      "uses the wrong API",
+      "ignores my formatting instructions"
+    ],
+    "architectures_chosen": [
+      "loop",
+      "graph",
+      "prompt"
+    ],
+    "cli": ".venv/bin/archon",
+    "status": "captured"
+  },
+  "codex_loop_status": "autonomous",
+  "codex_loop_evidence": {
+    "attempted": true,
+    "cli": "codex-cli 0.144.1",
+    "model": "gpt-5.5",
+    "command": "export PATH=\"/Users/oscar/Downloads/archon/.venv/bin:$PATH\" && codex exec --ephemeral --dangerously-bypass-approvals-and-sandbox -m gpt-5.5 -C demo/research-agent \"My research agent makes up unsupported claims. Fix it. Follow AGENTS.md Archon loop exactly.\"",
+    "note": "--full-auto not present in 0.144.1; used --dangerously-bypass-approvals-and-sandbox. Config model switched from gpt-5.6-sol to gpt-5.5.",
+    "logs": [
+      "logs/codex_autonomous_run1.log",
+      "logs/codex_autonomous_run2.log",
+      "logs/verify_after_autonomous_run1.json",
+      "logs/verify_after_autonomous_run2.json",
+      "logs/model_confirm_gpt55.log"
+    ],
+    "autonomous_consecutive_greens": 2,
+    "plan_b_money_shot": "./demo-plan-b.sh"
+  },
+  "verify_green_on_reference_fix": true,
+  "verify_demo": {
+    "broken": {
+      "verdict": "fail",
+      "measured_coverage": 0.6,
+      "exit": 1
+    },
+    "reference_fix": {
+      "verdict": "pass",
+      "measured_coverage": 1.0,
+      "exit": 0
+    },
+    "cli": ".venv/bin/archon"
+  },
+  "pytest": {
+    "passed": 15,
+    "failed": 0
+  },
+  "known_limits": [
+    "Always use .venv/bin/archon — never bare archon (/opt/anaconda3 is a stale 3-pattern install)",
+    "Codex ChatGPT accounts reject gpt-5.6-sol; autonomous loop proven with gpt-5.5 (also works: gpt-5.4-mini)",
+    "Plan B jury money shot still available: ./demo-plan-b.sh (or ./demo.sh --plan-b)",
+    "verify coverage loader uses spec_from_file_location (avoids stale import after apply/revert)",
+    "mini-model architecture emits a scaffold prompt only — no training in-hackathon",
+    "contracts/contract.schema.json is frozen"
+  ],
+  "demo_command": "./demo.sh",
+  "demo_plan_b_command": "./demo-plan-b.sh",
+  "dod_checklist": {
+    "cli_four_commands_schema_valid": "pass",
+    "triple_decision_three_architectures": "pass",
+    "contract_emits_codex_prompt_and_json": "pass",
+    "verify_red_broken_green_reference_fix": "pass",
+    "codex_loop_or_plan_b": "pass",
+    "readme_and_demo_sh": "pass"
+  }
+}

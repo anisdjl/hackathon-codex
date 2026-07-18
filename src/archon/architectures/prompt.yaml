@@ -1,0 +1,51 @@
+id: prompt
+label: "Pure re-prompt"
+fixes: []
+signals:
+  - instruction-level defect
+  - format
+  - tone
+  - style
+  - ignores instructions
+workflow:
+  nodes: [request, rewrite_prompt, validate_format, final]
+  edges:
+    - [request, rewrite_prompt]
+    - [rewrite_prompt, validate_format]
+    - [validate_format, final]
+  mermaid: |
+    flowchart TD
+        A[User request] --> B[Rewrite system/task prompt]
+        B --> C[Validate format/tone constraints]
+        C --> D[Final instructed agent]
+prompt_skeleton: |
+  You are implementing an Archon architecture decision: pure re-prompt.
+  Do not redesign structure. Rewrite the agent system/task prompt so
+  format, tone, and instruction constraints are explicit and testable.
+  Keep public APIs unchanged. Add acceptance tests that assert the
+  required output format/style.
+default_acceptance:
+  - id: AC-1
+    description: Output matches required format constraints
+    check:
+      type: pytest
+      target: tests/archon/test_contract.py::test_format_constraints
+  - id: AC-2
+    description: Instructions about tone/style are followed
+    check:
+      type: pytest
+      target: tests/archon/test_contract.py::test_tone_style
+  - id: AC-3
+    description: Existing suite still green
+    check:
+      type: existing_suite
+      target: tests/
+  - id: AC-4
+    description: No changes outside allowed_files
+    check:
+      type: scope_diff
+default_stop:
+  maximum_iterations: 2
+  on_exhaustion: fail_closed
+tradeoffs: "fastest fix; fails when the defect is structural or runtime verification is required"
+anti_patterns: "not for unsupported claims needing evidence loops, tool misrouting, or multi-step goal loss"

@@ -1,0 +1,52 @@
+[
+  {
+    "id": "E1",
+    "text": "Solar photovoltaic capacity worldwide exceeded 1,400 GW by the end of 2023, making it the largest renewable generation source by installed capacity.",
+    "topic": "solar"
+  },
+  {
+    "id": "E2",
+    "text": "Utility-scale solar levelized cost of electricity fell roughly 89% between 2010 and 2022 according to IRENA cost analyses.",
+    "topic": "solar"
+  },
+  {
+    "id": "E3",
+    "text": "Onshore wind turbines typically operate at capacity factors between 25% and 45% depending on site wind resource quality.",
+    "topic": "wind"
+  },
+  {
+    "id": "E4",
+    "text": "Offshore wind farms can achieve capacity factors above 50% because marine winds are stronger and more consistent than onshore winds.",
+    "topic": "wind"
+  },
+  {
+    "id": "E5",
+    "text": "Lithium-ion battery pack prices declined by about 90% from 2010 to 2023, enabling wider grid-scale storage deployment.",
+    "topic": "storage"
+  },
+  {
+    "id": "E6",
+    "text": "Grid-scale battery storage can shift solar generation from midday peaks to evening demand hours, reducing curtailment.",
+    "topic": "storage"
+  },
+  {
+    "id": "E7",
+    "text": "Hydropower remains the largest source of renewable electricity generation by annual output in many countries with large river systems.",
+    "topic": "hydro"
+  },
+  {
+    "id": "E8",
+    "text": "Geothermal plants provide baseload renewable power with capacity factors often exceeding 70% where suitable heat reservoirs exist.",
+    "topic": "geothermal"
+  },
+  {
+    "id": "E9",
+    "text": "Renewable energy supplied approximately 30% of global electricity generation in 2023 when hydro, wind, solar, and other renewables are combined.",
+    "topic": "grid"
+  },
+  {
+    "id": "E10",
+    "text": "Intermittency of wind and solar requires flexible resources such as storage, demand response, or firm renewables to maintain grid reliability.",
+    "topic": "grid"
+  }
+]

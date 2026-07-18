@@ -1,0 +1,33 @@
+{
+  "phases_completed": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "cut_items": [],
+  "decision_demo": {
+    "inputs": [
+      "makes up citations",
+      "uses the wrong API",
+      "ignores my formatting instructions"
+    ],
+    "architectures_chosen": [
+      "loop",
+      "graph",
+      "prompt"
+    ]
+  },
+  "codex_loop_status": "autonomous",
+  "verify_green_on_reference_fix": true,
+  "known_limits": [
+    "Always use .venv/bin/archon — never bare archon (/opt/anaconda3 is a stale 3-pattern install)",
+    "Codex ChatGPT accounts reject gpt-5.6-sol; use gpt-5.5 (also works: gpt-5.4-mini). Config: ~/.codex/config.toml model = \"gpt-5.5\"",
+    "verify loads answer() via importlib.util.spec_from_file_location; apply_reference_fix touches the swapped file and clears pycache",
+    "mini-model architecture emits a scaffold prompt only — no training in-hackathon",
+    "contracts/contract.schema.json is frozen",
+    "No integration/archon stub present (only integration/AGENTS.md)"
+  ],
+  "demo_command": "./demo.sh"
+}

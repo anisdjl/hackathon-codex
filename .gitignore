@@ -1,0 +1,20 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+dist/
+build/
+*.broken.bak
+demo/research-agent/archon_contract.json
+demo/research-agent/codex_prompt.md
+.DS_Store
+
+# Secrets — never commit real keys
+.env
+.env.local
+
+.archon/
+.archon-skill-test/
+archon_contract.json
+codex_prompt.md

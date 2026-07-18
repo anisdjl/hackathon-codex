@@ -1,0 +1,59 @@
+id: goal
+label: "Goal decomposition"
+fixes: [context-loss, runaway-loop]
+signals:
+  - multi-step task
+  - loses the goal
+  - never finishes
+workflow:
+  nodes: [request, plan, subgoal, execute, reassess, final]
+  edges:
+    - [request, plan]
+    - [plan, subgoal]
+    - [subgoal, execute]
+    - [execute, reassess]
+    - [reassess, subgoal]
+    - [reassess, final]
+  mermaid: |
+    flowchart TD
+        A[User request] --> B[Plan subgoals]
+        B --> C[Pick next subgoal]
+        C --> D[Execute subgoal]
+        D --> E{Goal complete / budget?}
+        E -- continue --> C
+        E -- done --> F[Final result]
+prompt_skeleton: |
+  You are implementing an Archon architecture decision: goal decomposition.
+  Add a planner that splits work into subgoals, executes them, and reassesses
+  progress against the original goal. Enforce a hard step budget so runaway
+  loops cannot burn unbounded tokens. Preserve public signatures.
+default_acceptance:
+  - id: AC-1
+    description: Planner emits an ordered subgoal list before execution
+    check:
+      type: pytest
+      target: tests/archon/test_contract.py::test_plan_emits_subgoals
+  - id: AC-2
+    description: Agent reassesses progress against the original goal
+    check:
+      type: pytest
+      target: tests/archon/test_contract.py::test_reassess_against_goal
+  - id: AC-3
+    description: Hard step budget terminates runaway execution
+    check:
+      type: pytest
+      target: tests/archon/test_contract.py::test_step_budget
+  - id: AC-4
+    description: Existing suite still green
+    check:
+      type: existing_suite
+      target: tests/
+  - id: AC-5
+    description: No changes outside allowed_files
+    check:
+      type: scope_diff
+default_stop:
+  maximum_iterations: 5
+  on_exhaustion: escalate
+tradeoffs: "more orchestration overhead; best when the agent loses the thread"
+anti_patterns: "not for single-turn format fixes (prompt) or tool dispatch errors (graph)"
